@@ -1,0 +1,3 @@
+Reference: Brian Cromley Neon Corporate Website-6.webp (user supplied).
+Target direction: black/charcoal base, vivid emerald green/cyan accents, portrait-led hero, XAB Club achievement pills, glowing global network graphic, dark bordered feature panels, two-column philosophy/business cards, learning panels, horizontal milestones, community/event gallery, community-story placeholders, video gallery, join-team/QR placeholder, contact/support and legal risk footer.
+This is an editable HTML/CSS recreation of the visual direction, not a flattened screenshot background.
