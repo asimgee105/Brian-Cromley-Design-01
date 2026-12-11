@@ -323,3 +323,117 @@ html { scroll-padding-top: 100px; }
     clip-path: none !important; transition: none !important;
   }
 }
+
+
+/* === Mobile horizontal-overflow correction (all-device safety) ===
+   Keep decorative and animated layers inside the viewport. Real content
+   remains responsive; wide data/feature groups wrap instead of stretching.
+*/
+html, body {
+  width: 100%;
+  max-width: 100%;
+}
+html {
+  overflow-x: clip;
+}
+body {
+  overflow-x: clip;
+}
+img, svg, video, canvas, iframe {
+  max-width: 100%;
+}
+.container, .section-wrap, .nav-shell, .footer-main,
+.footer-top, .footer-bottom, main, header, footer, section {
+  min-width: 0;
+  max-width: 100%;
+}
+button, a, input, select, textarea {
+  max-width: 100%;
+}
+@media (max-width: 760px) {
+  html, body, #app, main {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+  .container, .section-wrap, .nav-shell {
+    width: min(100% - 28px, 100%);
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero, .hero-layout, .hero-grid, .hero-content,
+  .black-hero, .inner-hero, .inner-hero-grid,
+  .section, .section-inner, .content-grid {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .hero-copy, .hero-copy-black, .hero-person, .hero-portrait-wrap,
+  .hero-portrait, .hero-person img, .inner-hero-copy, .inner-hero-art {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .hero-copy h1, .hero-copy-black h1, .inner-hero h1,
+  h1, h2, h3, p, a, span, small, b, strong {
+    overflow-wrap: anywhere;
+  }
+  .hero-actions, .hero-cta-row, .nav-links, .footer-main,
+  .footer-top, .footer-bottom, .contact-actions, .join-benefits {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+  .hero-actions > *, .hero-cta-row > *, .contact-actions > * {
+    min-width: 0;
+  }
+  .hero-earth, .hero-globe, .hero-orbit, .ambient-grid,
+  .ambient-xab, .ambient-vortex, .walk-stage-network,
+  .walk-portal, .orbit-decoration, .floating-orb {
+    max-width: 100vw;
+    pointer-events: none;
+  }
+  .platform-pair, .platform-grid, .brand-architecture,
+  .recognition-objects, .media-placeholders, .event-grid,
+  .testimonial-grid, .gallery-grid, .tutorial-grid,
+  .contact-preview-grid, .contact-page-grid, .registration-section,
+  .business-feature-card, .intro-grid, .intro-layout,
+  .about-story-grid, .topic-layout, .join-intro-grid,
+  .referral-layout, .form-grid, .form-row {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .media-placeholders > *, .event-grid > *, .testimonial-grid > *,
+  .gallery-grid > *, .tutorial-grid > *, .platform-pair > *,
+  .platform-grid > *, .recognition-objects > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .chat-panel, .chat-widget, .chatbot-panel {
+    width: min(360px, calc(100vw - 24px));
+    max-width: calc(100vw - 24px);
+    right: 12px;
+  }
+  .mobile-nav, .nav-links {
+    max-width: 100vw;
+  }
+}
+@media (max-width: 420px) {
+  .container, .section-wrap, .nav-shell {
+    width: calc(100% - 24px);
+  }
+  .hero-actions .btn, .hero-cta-row .button,
+  .invitation-actions .button, .btn {
+    white-space: normal;
+    text-align: center;
+  }
+  .footer-main, .footer-top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .media-placeholders, .events-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plinth-large, .event-tile-large {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+/* End mobile overflow correction */
