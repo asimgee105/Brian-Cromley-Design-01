@@ -60,20 +60,23 @@
   animate();
 
   // 2. Interactive 3D Perspective Tilt on Cards
-  const tiltTargets = document.querySelectorAll('.card, .feature-card, .metric-card, .milestone-card, .story-card, .lux-video-card');
-  tiltTargets.forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const rx = ((y - rect.height / 2) / rect.height) * -7;
-      const ry = ((x - rect.width / 2) / rect.width) * 7;
-      card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tiltTargets = document.querySelectorAll('.lux-video-card, .learn-card, .event-card, .testimonial-placeholder, .video-slot, .award-pill, .insight-card, .philosophy-card, .milestone');
+  if (!reduce) {
+    tiltTargets.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const rx = ((y - rect.height / 2) / rect.height) * -6;
+        const ry = ((x - rect.width / 2) / rect.width) * 6;
+        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
     });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = '';
-    });
-  });
+  }
 
   // 3. Video Showcase Modal Handler
   const modal = document.getElementById('lux-video-modal');
