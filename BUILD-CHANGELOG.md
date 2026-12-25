@@ -5,4 +5,4 @@
 - Added footer reveal stages and immediate reverse transitions.
 - Replaced the previous small portrait cutout with a transparent 1312 × 1199 portrait asset and updated hero/About/inner-page fitting rules to `object-fit: contain`.
 - Added/adjusted responsive sizing from small phones through tablet, desktop, 2K and 4K widths.
-- Removed the six-piece portrait effect. Brian’s photo shows whole and uncropped.
+- Logo background is transparent. Portrait pieces now join while the photo is still on screen, then it stays one clean image.
