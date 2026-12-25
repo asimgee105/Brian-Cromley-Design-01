@@ -87,6 +87,11 @@
   if (modal) {
     document.querySelectorAll('.lux-video-card').forEach(card => {
       card.addEventListener('click', () => {
+        const href = card.getAttribute('data-href');
+        if (href) {
+          window.location.href = href;
+          return;
+        }
         modalTitle.textContent = card.getAttribute('data-title') || 'Video Showcase';
         modalDesc.textContent = card.getAttribute('data-desc') || 'This featured video slot is ready for your official MP4 or YouTube embed.';
         modal.classList.add('open');
