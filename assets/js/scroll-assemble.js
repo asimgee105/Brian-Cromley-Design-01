@@ -44,10 +44,10 @@
       el.style.setProperty("--from-x", dir.x);
       el.style.setProperty("--from-y", dir.y);
       el.style.setProperty("--from-r", dir.r);
-      el.style.setProperty("--p", reduce ? "1" : "0");
+      el.style.setProperty("--p", "1");
     });
-    const home = group.getBoundingClientRect().top < window.innerHeight * 0.92;
-    rows.push({ group, items, home });
+    const home = group.getBoundingClientRect().top < window.innerHeight * 0.95;
+    if (!home) rows.push({ group, items });
   });
 
   const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
@@ -55,9 +55,6 @@
 
   function rawFor(row) {
     const view = window.innerHeight || 1;
-    if (row.home) {
-      return clamp(window.scrollY / (view * 0.38), 0, 1);
-    }
     const top = row.group.getBoundingClientRect().top;
     const start = view * 0.96;
     const end = view * 0.4;

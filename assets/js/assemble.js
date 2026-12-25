@@ -50,7 +50,14 @@
     });
     img.parentElement.appendChild(stage);
     img.parentElement.classList.add("assemble-host");
-    stages.push({ img, stage, shown: reduce ? 1 : 0, slices: [...stage.children] });
+    const pinned = img.classList.contains("hero-portrait") || img.getBoundingClientRect().top < window.innerHeight * 0.95;
+    stages.push({
+      img,
+      stage,
+      shown: reduce || pinned ? 1 : 0,
+      pinned,
+      slices: [...stage.children]
+    });
   }
 
   function goal(stage) {
@@ -76,6 +83,12 @@
   function paint() {
     let moving = false;
     stages.forEach((item) => {
+      if (item.pinned) {
+        item.shown = 1;
+        item.stage.classList.add("is-locked");
+        item.img.classList.remove("is-assembling");
+        return;
+      }
       place(item);
       const target = goal(item.stage);
       item.shown += (target - item.shown) * (reduce ? 1 : 0.14);
