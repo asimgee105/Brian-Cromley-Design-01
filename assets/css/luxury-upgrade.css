@@ -665,3 +665,16 @@ h1, h2, .hero-copy h1, .section-heading h2, .inner-hero h1, .award-pill b, .trop
   .trophy-grid { grid-template-columns: 1fr 1fr; }
   .trophy-wide { grid-column: span 2; }
 }
+
+.qr-real {
+  width: 168px;
+  height: 168px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 14px;
+  padding: 8px;
+  display: block;
+  box-shadow: 0 0 28px rgba(212, 166, 74, 0.28);
+}
+.qr-large-img { width: 240px; height: 240px; }
+.referral-url a { color: #f7e29c; word-break: break-all; }
