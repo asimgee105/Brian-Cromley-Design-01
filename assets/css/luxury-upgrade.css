@@ -858,3 +858,81 @@ main, .site-header, .site-footer, .container, .nav-shell, .section, .hero, .inne
   .chat-toggle { right: 12px; bottom: 12px; }
   .hero-grid { min-width: 0; }
 }
+
+/* Brian's photo stays on screen. It is never faded or sliced away. */
+.hero-grid {
+  align-items: center !important;
+  min-height: 0 !important;
+}
+.hero-portrait-wrap,
+.js-scroll-motion .hero-portrait-wrap,
+.js-scroll-motion .hero-portrait-wrap.reveal,
+.js-scroll-motion .hero-portrait-wrap.reveal:not(.visible),
+.about-portrait,
+.inner-hero-art {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  filter: none !important;
+  align-self: center !important;
+}
+.hero-portrait-wrap {
+  height: min(72vh, 620px) !important;
+  min-height: 360px !important;
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: center !important;
+}
+.hero-portrait,
+.about-portrait img,
+.inner-hero-art img,
+.media-scene img {
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: block !important;
+  height: 100% !important;
+  width: auto !important;
+  max-width: 100% !important;
+  max-height: min(72vh, 620px) !important;
+  object-fit: contain !important;
+  object-position: center bottom !important;
+  animation: none !important;
+  position: relative !important;
+  z-index: 4 !important;
+}
+.assemble-stage { display: none !important; }
+
+/* Logo type on every page: gold Cinzel like GLOBAL EMPIRE, blue script like Dream Team. */
+body, p, li, a, button, input, select, textarea, small, label, td, th, span, .faq-answer, .footer-main > div > a {
+  font-family: 'Cinzel', Georgia, serif !important;
+}
+h1, h2, h3, h4, h5, strong, b, .btn, .nav-links a, .nav-cta, .award-pill b, .trophy-card b, .brand-words strong, .milestone > b, .eyebrow {
+  font-family: 'Cinzel', Georgia, serif !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  color: #f4d78a !important;
+}
+p, li, .section-heading p, .hero-copy p, .faq-answer, td, small {
+  font-family: 'Cinzel', Georgia, serif !important;
+  font-weight: 600 !important;
+  font-size: 15px !important;
+  line-height: 1.7 !important;
+  letter-spacing: 0.03em !important;
+  color: #f6e7c4 !important;
+}
+em, .hero-copy h1 em, .hero-copy h2, .brand-words em, h2 em, .signature, .section-heading h2 em, .about-copy h2 em, .intro-text h2 em {
+  font-family: 'Great Vibes', cursive !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  letter-spacing: 0.01em !important;
+  color: #9fd4f5 !important;
+  -webkit-text-fill-color: #9fd4f5 !important;
+  background: none !important;
+}
+.nav-links a, .btn, .nav-cta {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+.btn-primary, .nav-cta, .chat-toggle {
+  color: #1a1408 !important;
+}

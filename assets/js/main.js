@@ -78,6 +78,9 @@
     if (!el.dataset.motion) el.dataset.motion = i % 2 ? 'drift-right' : 'drift-left';
   });
 
+  document.querySelectorAll('.hero-portrait-wrap, .about-portrait, .inner-hero-art, .hero-copy, .hero-awards').forEach((el) => {
+    el.classList.add('reveal', 'visible');
+  });
   const revealItems = [...document.querySelectorAll('.reveal')];
   revealItems.forEach((el, i) => {
     if (!el.dataset.motion) el.dataset.motion = motionFor(el, i);

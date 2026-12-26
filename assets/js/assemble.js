@@ -1,5 +1,6 @@
-/* Pieces join while the photo is still on screen, then it stays one clean image. */
+/* Portrait stays the real photo. Slice overlay was hiding Brian. */
 (function () {
+  return;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const pieces = [
     { c: 0, r: 0, x: -0.72, y: -0.85, rx: -18, ry: 16 },
