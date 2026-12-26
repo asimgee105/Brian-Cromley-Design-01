@@ -73,7 +73,10 @@
     }
     requestAnimationFrame(paint);
   }
-  window.addEventListener('scroll', () => { scrollY = window.scrollY || 0; }, { passive: true });
+  window.addEventListener('scroll', () => {
+    const scroller = document.scrollingElement || document.body;
+    scrollY = scroller.scrollTop || window.scrollY || 0;
+  }, { passive: true, capture: true });
   paint();
 
   // Interactive tilt on cards. Touch devices skip this.

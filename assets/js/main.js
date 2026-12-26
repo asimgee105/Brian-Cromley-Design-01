@@ -152,10 +152,12 @@
   const progressBar = document.querySelector('.scroll-progress span');
   let scrollQueued = false;
   function updateScrollUI() {
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const progress = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+    const scroller = document.scrollingElement || document.body;
+    const maxScroll = Math.max(1, scroller.scrollHeight - scroller.clientHeight);
+    const y = scroller.scrollTop || window.scrollY || 0;
+    const progress = Math.min(100, Math.max(0, (y / maxScroll) * 100));
     if (progressBar) progressBar.style.transform = `scaleX(${progress / 100})`;
-    if (header) header.classList.toggle('is-scrolled', window.scrollY > 18);
+    if (header) header.classList.toggle('is-scrolled', y > 18);
     scrollQueued = false;
   }
   window.addEventListener('scroll', () => {
@@ -163,7 +165,7 @@
       scrollQueued = true;
       window.requestAnimationFrame(updateScrollUI);
     }
-  }, { passive: true });
+  }, { passive: true, capture: true });
   updateScrollUI();
 
   // FAQ accordion.
