@@ -30,7 +30,7 @@ body {
     radial-gradient(circle at 18% 12%, rgba(212, 166, 74, 0.14), transparent 36%),
     radial-gradient(circle at 82% 18%, rgba(14, 165, 233, 0.16), transparent 40%),
     radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.10), transparent 45%) !important;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Luxury Display Typography */
@@ -736,4 +736,66 @@ p, .section-heading p, .hero-copy p, li { color: #e7dcc4 !important; }
     transform: none !important;
     transition: none !important;
   }
+  .scroll-aurora, #luxury-particles { display: none !important; }
+}
+
+/* One scrollbar only. clip does not turn the page into a second scroller. */
+html {
+  overflow-x: clip !important;
+  overflow-y: auto !important;
+  max-width: 100%;
+}
+body {
+  overflow: visible !important;
+  overflow-x: clip !important;
+  height: auto !important;
+  max-width: 100%;
+}
+main, .hero, .site-header, .site-footer, .container, .nav-shell {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* Living background that stays behind the page and drifts as you scroll. */
+.scroll-aurora {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: -30vh;
+  height: 160vh;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 30%, rgba(212, 166, 74, 0.28), transparent 26%),
+    radial-gradient(circle at 82% 18%, rgba(56, 189, 248, 0.22), transparent 30%),
+    radial-gradient(circle at 55% 72%, rgba(212, 166, 74, 0.16), transparent 28%),
+    radial-gradient(circle at 30% 80%, rgba(14, 165, 233, 0.12), transparent 24%);
+  transform: translate3d(0, var(--aurora-y, 0px), 0);
+  will-change: transform;
+}
+.hero, .inner-hero, .section, .section-dark, .site-footer, .timeline-section {
+  background-color: transparent !important;
+}
+.section-dark, .timeline-section {
+  background-image: linear-gradient(180deg, rgba(4, 14, 20, 0.55), rgba(4, 14, 20, 0.72)) !important;
+}
+.hero, .inner-hero {
+  background-image: linear-gradient(180deg, rgba(4, 12, 18, 0.2), rgba(4, 12, 18, 0.45)) !important;
+}
+.site-footer {
+  background-image: linear-gradient(180deg, rgba(2, 10, 14, 0.78), rgba(2, 8, 12, 0.92)) !important;
+}
+.hero-copy h1 { white-space: normal !important; }
+.scroll-section::before { max-width: 100vw; }
+
+@media (max-width: 1100px) {
+  .brand-logo-img { height: 64px !important; }
+  .nav-links a { font-size: 10px !important; padding: 8px 6px !important; }
+  .hero-copy h1 { font-size: clamp(2rem, 8vw, 3.4rem) !important; }
+  .hero-grid { min-width: 0; }
+}
+@media (max-width: 760px) {
+  .nav-shell { width: calc(100% - 20px); gap: 10px; }
+  .hero-awards { padding-bottom: 88px; }
+  .chat-toggle { right: 12px; bottom: 12px; }
 }
