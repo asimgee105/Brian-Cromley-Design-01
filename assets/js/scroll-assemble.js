@@ -1,5 +1,6 @@
-/* Items are offset until you scroll. They ease in from above, below and the sides, then line up. */
+/* Side-scatter turned off. Pages use the media-site rise instead. */
 (function () {
+  return;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const dirs = [
     { x: "0px", y: "-120px", r: "-7deg" },
