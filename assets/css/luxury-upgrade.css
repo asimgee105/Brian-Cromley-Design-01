@@ -900,7 +900,63 @@ main, .site-header, .site-footer, .container, .nav-shell, .section, .hero, .inne
   position: relative !important;
   z-index: 4 !important;
 }
-.assemble-stage { display: none !important; }
+.assemble-stage { display: block !important; }
+.media-scene {
+  overflow: visible !important;
+  height: 300px !important;
+}
+.media-scene img.is-assembling {
+  opacity: 0 !important;
+}
+.media-scene img {
+  position: absolute !important;
+  top: auto !important;
+  left: auto !important;
+  right: 6% !important;
+  bottom: 0 !important;
+  height: 118% !important;
+  width: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: center bottom !important;
+  z-index: 2 !important;
+}
+.intro-media,
+.js-scroll-motion .intro-media.reveal,
+.js-scroll-motion .intro-media.reveal:not(.visible) {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+.cursor-glow,
+.cursor-glow i {
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  z-index: 70;
+  mix-blend-mode: screen;
+}
+.cursor-glow {
+  width: 54px;
+  height: 54px;
+  margin: -27px 0 0 -27px;
+  border: 1px solid rgba(247, 226, 156, 0.85);
+  background: radial-gradient(circle, rgba(212, 166, 74, 0.35), rgba(125, 211, 252, 0.05) 62%, transparent 70%);
+  box-shadow: 0 0 24px rgba(212, 166, 74, 0.35);
+}
+.cursor-glow i {
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  background: #f7e29c;
+  box-shadow: 0 0 12px #7dd3fc;
+}
+@media (hover: none), (pointer: coarse) {
+  .cursor-glow { display: none !important; }
+}
 
 /* Logo type on every page: gold Cinzel like GLOBAL EMPIRE, blue script like Dream Team. */
 body, p, li, a, button, input, select, textarea, small, label, td, th, span, .faq-answer, .footer-main > div > a {

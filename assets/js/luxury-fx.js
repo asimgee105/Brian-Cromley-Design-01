@@ -95,6 +95,34 @@
     });
   }
 
+  if (!reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const glow = document.createElement('div');
+    glow.className = 'cursor-glow';
+    glow.setAttribute('aria-hidden', 'true');
+    glow.innerHTML = '<i></i>';
+    document.body.appendChild(glow);
+    const core = glow.querySelector('i');
+    let tx = window.innerWidth / 2;
+    let ty = window.innerHeight / 2;
+    let x = tx;
+    let y = ty;
+    let cx = tx;
+    let cy = ty;
+    window.addEventListener('pointermove', (e) => {
+      tx = e.clientX;
+      ty = e.clientY;
+    }, { passive: true });
+    (function follow() {
+      x += (tx - x) * 0.22;
+      y += (ty - y) * 0.22;
+      cx += (tx - cx) * 0.45;
+      cy += (ty - cy) * 0.45;
+      glow.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+      core.style.transform = 'translate(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px)';
+      requestAnimationFrame(follow);
+    })();
+  }
+
   const modal = document.getElementById('lux-video-modal');
   const modalTitle = document.getElementById('lux-modal-title');
   const modalDesc = document.getElementById('lux-modal-desc');
