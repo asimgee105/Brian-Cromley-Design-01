@@ -22,7 +22,8 @@
     ".intro-grid",
     ".split-feature-grid",
     ".contact-preview-grid",
-    ".contact-actions"
+    ".contact-actions",
+    ".trophy-grid"
   ];
   const rows = [];
 
